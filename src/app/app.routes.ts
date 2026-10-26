@@ -15,6 +15,7 @@ export const routes: Routes = [
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'inicio' },
       { path: 'inicio', loadComponent: () => import('./pages/inicio/inicio').then((m) => m.Inicio) },
+      { path: 'mi-perfil', loadComponent: () => import('./pages/mi-perfil/mi-perfil').then((m) => m.MiPerfil) },
     ],
   },
   { path: '**', redirectTo: '' },
