@@ -12,7 +12,10 @@ export const routes: Routes = [
     path: '',
     component: Shell,
     canActivate: [authGuard],
-    children: [{ path: '', pathMatch: 'full', redirectTo: 'inicio' }],
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'inicio' },
+      { path: 'inicio', loadComponent: () => import('./pages/inicio/inicio').then((m) => m.Inicio) },
+    ],
   },
   { path: '**', redirectTo: '' },
 ];
