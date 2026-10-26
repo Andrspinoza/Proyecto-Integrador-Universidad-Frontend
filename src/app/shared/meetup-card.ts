@@ -16,11 +16,11 @@ export class MeetupCard {
   protected readonly academico = computed(() => this.meetup().tipo === 'ACADEMICO');
   protected readonly estadoAccion = computed(() => {
     const m = this.meetup();
-    if (m.esOrganizador) {
-      return 'organizador';
-    }
     if (m.estado === 'CANCELADO') {
       return 'cancelado';
+    }
+    if (m.esOrganizador) {
+      return 'organizador';
     }
     if (m.miParticipacion === 'SOLICITADA') {
       return 'solicitada';

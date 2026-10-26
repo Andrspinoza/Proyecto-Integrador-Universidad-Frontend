@@ -91,6 +91,13 @@ describe('MeetupCard', () => {
     expect(raiz.querySelector('button')).toBeNull();
   });
 
+  it('muestra como cancelado un meetup propio cancelado', () => {
+    const texto = mostrar({ esOrganizador: true, estado: 'CANCELADO' }).textContent ?? '';
+
+    expect(texto).toContain('Cancelado');
+    expect(texto).not.toContain('Eres el organizador');
+  });
+
   it('muestra los meetups cancelados y las solicitudes rechazadas', () => {
     expect(mostrar({ estado: 'CANCELADO' }).textContent).toContain('Cancelado');
     expect(mostrar({ miParticipacion: 'RECHAZADA' }).textContent).toContain('Solicitud rechazada');
