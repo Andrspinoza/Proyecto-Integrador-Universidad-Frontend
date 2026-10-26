@@ -114,10 +114,10 @@
 
     <section class="bg-surface-container-lowest rounded-xl shadow-sm p-lg flex flex-col gap-md">
       <h3 class="font-title-card text-title-card text-on-surface m-0">Estudiantes que podrías conocer</h3>
-      @if (sugeridos().length === 0) {
+      @if (sugerencias().length === 0) {
         <p class="font-body-secondary text-body-secondary text-text-secondary m-0">Aún no hay perfiles públicos para mostrar.</p>
       }
-      @for (p of sugeridos(); track p.estudianteId) {
+      @for (p of sugerencias(); track p.estudianteId) {
         <div class="flex flex-col gap-sm">
           <div class="flex items-center gap-md">
             <span class="w-10 h-10 rounded-full bg-academic-bg text-academic-text flex items-center justify-center font-bold shrink-0" aria-hidden="true">{{ inicialesDe(p) }}</span>
