@@ -1,8 +1,8 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
+import { mensajeDe } from '../../core/errores';
 import { Universidad } from '../../core/models';
 
 type Modo = 'login' | 'registro';
@@ -86,20 +86,4 @@ export class Acceso implements OnInit {
     const control = this.formulario.controls[campo];
     return control.invalid && control.touched;
   }
-}
-
-export function mensajeDe(error: unknown): string {
-  if (error instanceof HttpErrorResponse) {
-    const detalles: string[] = error.error?.detalles ?? [];
-    if (detalles.length > 0) {
-      return detalles.join('. ');
-    }
-    if (typeof error.error?.mensaje === 'string') {
-      return error.error.mensaje;
-    }
-    if (error.status === 0) {
-      return 'No hay conexión con el servidor';
-    }
-  }
-  return 'Ocurrió un error inesperado';
 }
