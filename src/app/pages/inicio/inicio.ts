@@ -27,6 +27,7 @@ export class Inicio implements OnInit {
   protected readonly recibidas = signal<Conexion[]>([]);
   protected readonly sugeridos = signal<Perfil[]>([]);
   protected readonly enviadasA = signal<number[]>([]);
+  protected readonly contactosIds = signal<number[]>([]);
   protected readonly perfil = signal<Perfil | null>(null);
   protected readonly organizados = signal(0);
   protected readonly participando = signal(0);
@@ -39,6 +40,11 @@ export class Inicio implements OnInit {
     { valor: 'ACADEMICO', texto: 'Académico' },
     { valor: 'SOCIAL', texto: 'Social' },
   ];
+  protected readonly sugerencias = computed(() =>
+    this.sugeridos()
+      .filter((p) => !this.contactosIds().includes(p.estudianteId))
+      .slice(0, 3),
+  );
   protected readonly iniciales = computed(() => {
     const u = this.usuario();
     return u ? iniciales(u) : '';
@@ -57,10 +63,16 @@ export class Inicio implements OnInit {
       next: (lista) => this.participando.set(lista.length),
       error: (e) => this.fallo(e),
     });
-    this.conexionesApi.contactos().subscribe({ next: (l) => this.contactos.set(l.length), error: (e) => this.fallo(e) });
+    this.conexionesApi.contactos().subscribe({
+      next: (l) => {
+        this.contactos.set(l.length);
+        this.contactosIds.set(l.map((c) => c.estudianteId));
+      },
+      error: (e) => this.fallo(e),
+    });
     this.conexionesApi.recibidas().subscribe({ next: (l) => this.recibidas.set(l), error: (e) => this.fallo(e) });
     this.perfilesApi.buscar({}).subscribe({
-      next: (lista) => this.sugeridos.set(lista.slice(0, 3)),
+      next: (lista) => this.sugeridos.set(lista),
       error: (e) => this.fallo(e),
     });
   }
@@ -82,6 +94,7 @@ export class Inicio implements OnInit {
     this.ejecutar(this.conexionesApi.aceptar(conexion.id), () => {
       this.quitarSolicitud(conexion);
       this.contactos.update((n) => n + 1);
+      this.contactosIds.update((ids) => [...ids, conexion.estudianteId]);
     });
   }
 

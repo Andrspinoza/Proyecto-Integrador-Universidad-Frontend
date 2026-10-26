@@ -109,6 +109,14 @@ describe('Inicio', () => {
     expect(fila?.textContent?.trim()).toMatch(/Meetups que organizas\s*1$/);
   });
 
+  it('no sugiere a quienes ya son contactos', () => {
+    fixture.componentInstance['contactosIds'].set([4]);
+    fixture.detectChanges();
+
+    expect(raiz.textContent).not.toContain('Eva Rios');
+    expect(raiz.textContent).toContain('Aún no hay perfiles públicos para mostrar');
+  });
+
   it('lista los meetups próximos', () => {
     expect(raiz.querySelectorAll('app-meetup-card')).toHaveLength(1);
     expect(raiz.textContent).toContain('Repaso de Base de Datos II');
