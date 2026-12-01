@@ -58,3 +58,7 @@ npm run build
 `npm run build` genera los archivos en `dist/`. Nginx sirve la aplicación y reenvía `/api`, `/ws` y Swagger al backend.
 
 > Los logos de las universidades son insignias de color con sus siglas, no los logos oficiales. El proyecto es académico y no está afiliado a ninguna universidad.
+
+## Documentación del proyecto
+
+Arquitectura, pruebas, seguridad, despliegue, monitoreo y mantenimiento están en [la documentación del backend](https://github.com/Andrspinoza/Proyecto-Integrador-Universidad-Backend/blob/main/docs/README.md).
